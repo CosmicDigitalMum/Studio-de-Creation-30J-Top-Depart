@@ -1,4 +1,4 @@
-// ──────────────────────────────────────────────────────────────────────────
+// ───────────────────────────────────────────────────────────────────────────
 //  LE SCORE COSMIC — mini serveur de l'outil public (lien des pubs).
 //
 //  • La page n'envoie QUE l'idée, le prix et la cible. La demande à Claude est
@@ -44,22 +44,22 @@ function demande(idee, prix, cible) {
 Note chaque critère de 0 à 100, sans complaisance : une idée vague doit avoir des notes basses, et les notes doivent vraiment varier d'un critère à l'autre.
 ${CRITERES.map((c) => `${c[0]} : ${c[1]}`).join('\n')}
 Règles : en français, tutoie la lectrice au féminin, ton de grande sœur, mots simples, phrases courtes, aucun tiret. Ne promets jamais de revenus ni de ventes. N'invente aucune statistique, aucun chiffre, aucune marque ni aucun nom de produit réel : pour les produits proches, décris des types de produits. Si l'idée touche à la santé, au droit ou à l'argent, rappelle de rester dans son domaine de compétence. Si le texte n'est pas une idée de produit, mets des notes très basses et explique gentiment quoi écrire.
-Réponds uniquement avec ce JSON, sans texte autour :
+Dans les textes, n'utilise jamais de guillemets droits : utilise « et ». Réponds uniquement avec ce JSON valide, sans texte autour ni balise de code :
 {"phrase":"avis global, 25 mots maximum","notes":{${CRITERES.map((c) => `"${c[0]}":[note,"explication concrète, 20 mots maximum"]`).join(',')}},"proches":["3 types de produits proches à aller regarder, 12 mots maximum chacun"],"forts":["3 points forts, 12 mots maximum chacun"],"ameliorer":["4 actions précises, 18 mots maximum chacune"],"titres":["3 titres plus percutants, fidèles à l'idée, 12 mots maximum chacun"]}`;
 }
 
 function nettoie(o) {
-  const liste = (x, n) => {
-    if (!Array.isArray(x) || !x.length) throw new Error('liste');
-    return x.slice(0, n).map(String);
-  };
+  const liste = (x, n) => (Array.isArray(x) ? x : []).slice(0, n).map(String).filter(Boolean);
   const notes = {};
+  const src = (o && o.notes) || {};
+  let trouvees = 0;
   for (const [k] of CRITERES) {
-    const v = o.notes[k];
+    const v = Array.isArray(src[k]) ? src[k] : [src[k], ''];
     const n = Math.round(+v[0]);
-    if (!Number.isFinite(n)) throw new Error('note');
-    notes[k] = [Math.min(100, Math.max(0, n)), String(v[1] || '')];
+    if (Number.isFinite(n)) trouvees++;
+    notes[k] = [Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 50, String(v[1] || '')];
   }
+  if (trouvees < 4) throw new Error('notes');
   return {
     phrase: String(o.phrase || ''),
     notes,
@@ -68,6 +68,27 @@ function nettoie(o) {
     ameliorer: liste(o.ameliorer, 5),
     titres: liste(o.titres, 3),
   };
+}
+
+// Lit le JSON renvoyé par Claude, en réparant les petits défauts courants.
+function lire(texte) {
+  let t = texte.replace(/```json|```/g, '');
+  t = t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1);
+  try { return JSON.parse(t); } catch (e) { /* on répare */ }
+  t = t.replace(/[\u201c\u201d]/g, '"').replace(/,\s*([}\]])/g, '$1');
+  return JSON.parse(t);
+}
+
+async function demanderClaude(apiKey, model, idee, prix, cible) {
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify({ model, max_tokens: 4000, messages: [{ role: 'user', content: demande(idee, prix, cible) }] }),
+  });
+  const data = await r.json();
+  if (!r.ok) { const e = new Error('ia'); e.ia = true; throw e; }
+  const texte = (data.content || []).map((b) => b.text || '').join('');
+  return nettoie(lire(texte));
 }
 
 export default async function handler(req, res) {
@@ -112,17 +133,14 @@ export default async function handler(req, res) {
   const model = process.env.SCORE_MODEL || 'claude-sonnet-5-5';
 
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model, max_tokens: 1500, messages: [{ role: 'user', content: demande(idee, prix, cible) }] }),
-    });
-    const data = await r.json();
-    if (!r.ok) return res.status(502).json({ error: 'ia' });
-
-    const texte = (data.content || []).map((b) => b.text || '').join('');
-    const json = texte.slice(texte.indexOf('{'), texte.lastIndexOf('}') + 1);
-    const analyse = nettoie(JSON.parse(json));
+    let analyse;
+    try {
+      analyse = await demanderClaude(apiKey, model, idee, prix, cible);
+    } catch (e) {
+      if (e.ia) return res.status(502).json({ error: 'ia' });
+      // Réponse illisible : on redemande une fois.
+      analyse = await demanderClaude(apiKey, model, idee, prix, cible);
+    }
 
     // On ne compte qu'une analyse réussie.
     let remaining = null;
@@ -137,6 +155,9 @@ export default async function handler(req, res) {
     }
     return res.status(200).json({ analyse, remaining });
   } catch (e) {
-    return res.status(500).json({ error: 'echec' });
+    if (e && e.ia) return res.status(502).json({ error: 'ia' });
+    return res.status(500).json({ error: 'echec', raison: String((e && e.message) || e).slice(0, 80) });
   }
 }
+
+export const config = { maxDuration: 60 };
