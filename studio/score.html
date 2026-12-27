@@ -120,7 +120,9 @@ const paint=n=>{const lit=n==null?0:Math.max(1,Math.round(n/100*N));stars.forEac
 let raf;function climb(n){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return paint(n);const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/1400));paint(Math.round(n*(1-(1-k)**3)));if(k<1)raf=requestAnimationFrame(f)})(t0)}
 const total=r=>Math.round(CR.reduce((s,c)=>s+r.notes[c[0]][0],0)/CR.length);
 function counter(){$('left').textContent=restant==null?'3 analyses offertes par jour':restant?`Il te reste ${restant} analyse${restant>1?'s':''} aujourd'hui`:'Tu as utilisé tes 3 analyses du jour. Reviens demain pour en tester d\'autres.'}
-const top=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const post=m=>{try{if(parent!==window)parent.postMessage(m,'*')}catch(e){}};
+const top=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});post({scoreTop:1})};
+new ResizeObserver(()=>post({scoreHeight:document.documentElement.scrollHeight})).observe(document.body);
 function read(){for(const k of['idee','prix','cible'])st[k]=$(k).value.trim()}
 function fill(){for(const k of['idee','prix','cible'])$(k).value=st[k]||''}
 
