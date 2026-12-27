@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/Module%20IA.dc.html" }
+    { "source": "/", "destination": "/Module%20IA.dc.html" },
+    { "source": "/score", "destination": "/score.html" }
   ]
 }
