@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Score Cosmic</title>
+<meta name="claude:search" content="Outil en français qui note une idée de produit numérique. On écrit son idée, son prix et sa cible, puis on reçoit un score sur 100 sur un arc d'étoiles dans un ciel violet, une note par critère, des produits proches à regarder, ses points forts, des pistes d'amélioration et trois titres. Cartes crème, boutons violets, bloc final qui présente un pack de formations. Aussi appelé testeur ou analyseur d'idée de produit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--v:#8c52ff;--v2:light-dark(#6a35d9,#b48cff);--night:#24104f;--lav:light-dark(#efe8ff,#2e2052);--cr:light-dark(#fbf8f3,#160c2e);--card:light-dark(#fff,#211540);--ink:light-dark(#2a2233,#f3eefc);--soft:light-dark(#625a6b,#c9bfe0);--line:light-dark(#e2d6fb,#3c2a63);--ok:light-dark(#e7f8ef,#173a2a);--okb:light-dark(#b9e8d0,#2f6b4c);--am:light-dark(#fff5dc,#3d3017);--amb:light-dark(#f5dfa5,#6b5a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--cr);color:var(--ink);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.12;margin:0}h2{font-size:26px}p{margin:0}
+.in{max-width:760px;margin:0 auto;padding-inline:16px}
+button,.btn{font:700 16px Montserrat,Arial,sans-serif;cursor:pointer;min-height:48px;border-radius:999px;border:0;padding:12px 24px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:disabled{cursor:default;opacity:.75}
+.main{background:var(--v2);color:#fff;width:100%;min-height:56px;font-size:17px}.main:hover:enabled{filter:brightness(1.08)}
+.ghost{background:var(--card);color:var(--v2);border:2px solid var(--line)}.ghost:hover{border-color:var(--v)}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.sky{background:var(--night);color:#fff;text-align:center;padding:28px 0 96px;position:relative;overflow:hidden}
+.sky .in{position:relative}.sky h1{font-size:clamp(32px,7vw,48px);text-wrap:balance}
+.brand{font-weight:600;font-size:14px;color:#d9c8ff;margin-bottom:10px}
+.dust{position:absolute;inset:0;width:100%;height:100%}
+#arc{display:block;width:min(100%,430px);margin:10px auto 0;overflow:visible}
+#arc .s{fill:#5b4391;transition:fill .25s}
+#num{font:700 68px 'Playfair Display',Georgia,serif;fill:#fff;text-anchor:middle}
+#arc text.t{font:600 12px Montserrat,Arial,sans-serif;fill:#d9c8ff;text-anchor:middle}
+#verdict{font:700 22px/1.25 'Playfair Display',Georgia,serif;min-height:28px;margin-top:6px}
+#phrase{color:#e6dcff;max-width:520px;margin:8px auto 0}
+.busy .s{animation:tw 1.5s infinite;animation-delay:calc(var(--i)*60ms)}
+@keyframes tw{0%,60%,100%{fill:#5b4391}25%{fill:#ffcb5c}}
+</style>
+<header class="sky" id="sky"><svg class="dust" id="dust" aria-hidden="true"></svg><div class="in">
+<p class="brand">Le Score Cosmic</p><h1 id="h1">Ton idée de produit va-t-elle plaire ?</h1>
+<svg id="arc" viewBox="0 0 340 196" role="img" aria-label="Score sur 100"></svg>
+<p id="verdict" aria-live="polite">Découvre son score sur 100</p><p id="phrase">Décris la en 3 lignes : je te dis ce qui marche et comment la rendre encore plus désirable.</p>
+</div></header>
+
+<style>
+.up{margin-top:-64px;position:relative;padding-bottom:20px}
+.q{display:flex;gap:12px;align-items:center;margin:4px 0 10px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lav);color:var(--v2);font:700 16px 'Playfair Display',serif;display:grid;place-items:center}
+.q h2{font-size:22px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,textarea{width:100%;font:500 16px/1.45 Montserrat,Arial,sans-serif;color:var(--ink);background:var(--cr);border:2px solid var(--line);border-radius:14px;padding:13px 14px;min-height:50px}
+textarea{resize:vertical;min-height:88px}input:focus,textarea:focus{outline:0;border-color:var(--v);background:var(--card)}
+::placeholder{color:var(--soft);opacity:.85}
+.duo{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 14px}
+.sep{border:0;border-top:1px solid var(--line);margin:20px 0}
+.left{text-align:center;font-size:14px;color:var(--soft);margin-top:10px}
+.links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:8px}
+.links a,.links button{color:var(--v2);font:600 15px Montserrat,sans-serif;background:none;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px}
+.msg{margin-top:14px;background:#fff0ed;color:#8a2413;border-radius:14px;padding:12px 14px}
+</style>
+<main class="in up">
+<form id="f" class="card" novalidate>
+<div class="q"><span class="n">1</span><h2>Ton idée</h2></div>
+<label for="idee">Décris ton produit en une ou deux phrases</label>
+<textarea id="idee" maxlength="400" placeholder="Ex : un planner de repas pour la semaine, prêt en 10 minutes"></textarea>
+<hr class="sep">
+<div class="q"><span class="n">2</span><h2>Ton prix et ta cible</h2></div>
+<div class="duo"><div><label for="prix">Ton prix (€)</label><input id="prix" inputmode="decimal" maxlength="7" placeholder="27"></div>
+<div><label for="cible">Pour qui ?</label><input id="cible" maxlength="160" placeholder="Ex : jeunes mamans qui reprennent le travail"></div></div>
+<button class="main" id="go" style="margin-top:22px">Analyser mon idée</button>
+<p class="left" id="left"></p>
+<div class="links"><a href="https://www.cosmicdigitalmum.com/bund-lesysteme-studio-starstory-ad">Je n'ai pas encore d'idée</a><button type="button" id="demo">Voir un exemple</button></div>
+<div class="msg" id="err" role="alert" hidden></div>
+</form>
+
+<style>
+#res{display:grid;gap:16px}
+.recap{padding:16px 20px}.recap small{color:var(--soft);font-size:14px;display:block}.recap b{overflow-wrap:anywhere}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin-top:18px}
+.crit h3{font:700 16px Montserrat,Arial,sans-serif;display:flex;justify-content:space-between;gap:10px}
+.bar{height:9px;border-radius:9px;background:var(--lav);margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.crit p{font-size:15px;color:var(--soft)}
+.box ul{margin:14px 0 0;padding-left:20px}.box li{margin:9px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ok{background:var(--ok);border-color:var(--okb)}.am{background:var(--am);border-color:var(--amb)}
+.ti{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:14px 0}.ti:first-of-type{border:0}.ti:last-child{padding-bottom:0}
+.ti span{font-weight:600}.ti button{flex:none;padding:10px 18px;font-size:15px}
+.cta{background:var(--night);color:#fff;border:0;text-align:center;padding:30px 22px}
+.cta h2{font-size:clamp(26px,5.5vw,34px)}.cta p{color:#e6dcff;margin:10px auto 0;max-width:520px}
+.cta ul{list-style:none;padding:0;margin:20px auto;max-width:520px;text-align:left;display:grid;gap:10px}
+.cta li{background:rgba(255,255,255,.08);border:1px solid rgba(217,200,255,.25);border-radius:14px;padding:12px 14px}.cta li b{display:block;color:#ffcb5c}
+.cta .btn{background:var(--v);color:#fff;width:100%;max-width:520px;min-height:56px;font-size:17px}
+.note{font-size:14px;color:var(--soft);text-align:center;margin:24px 0 32px}
+</style>
+<section id="res" hidden></section>
+<p class="note">Ce score est un avis de l'IA pour t'aider à affiner ton idée. Il ne garantit aucun résultat.</p>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CR=[['promesse','Promesse claire','on comprend en une phrase ce que la cliente obtient'],['besoin','Vrai besoin','le problème est concret, fréquent, et la cible cherche déjà une solution'],['cible','Cible précise','on sait exactement à qui ça parle'],['difference','Petit plus unique','un angle, un format ou un délai qui distingue le produit'],['prix','Prix cohérent','le prix semble juste par rapport à la valeur et au format'],['creation','Simple à créer','une débutante peut le créer seule en quelques semaines']];
+const col=n=>n>=75?'#7fe3b4':n>=50?'#ffcb5c':'#ff8a7a',N=25;
+const verdict=n=>n>=85?'Idée cosmique':n>=70?'Sérieuse candidate':n>=50?'Prometteuse, à préciser':'Idée à retravailler';
+const PACK='https://www.cosmicdigitalmum.com/bund-lesysteme-studio-starstory-ad';
+let restant=null;
+const DEMO={idee:'Un planner de repas pour la semaine, prêt en 10 minutes',prix:'17',cible:'Jeunes mamans qui reprennent le travail',r:{phrase:'Un besoin de tous les jours et une promesse rapide. Il te manque un petit plus pour sortir du lot.',notes:{promesse:[86,'« Prêt en 10 minutes » donne un résultat clair et facile à imaginer.'],besoin:[90,'Trouver quoi cuisiner revient chaque soir, surtout après le travail.'],cible:[78,'La reprise du travail est un moment précis. Tu peux encore préciser l\'âge des enfants.'],difference:[55,'Les planners de repas sont nombreux : il te faut un angle bien à toi.'],prix:[80,'Un prix accessible, à justifier avec les listes de courses incluses.'],creation:[92,'Quelques pages dans Canva suffisent pour une première version.']},proches:['Les planners de repas imprimables pour la semaine','Les packs de recettes rapides avec listes de courses','Les menus de batch cooking du dimanche'],forts:['Un gain de temps très concret','Un problème qui revient chaque semaine','Un format simple à utiliser et à créer'],ameliorer:['Ajoute une liste de courses déjà remplie pour chaque semaine','Choisis un angle précis, comme les soirs où tu rentres après 18 h','Montre une page remplie sur ta page de présentation','Donne un nom qui parle du moment de vie, pas seulement du planner'],titres:['Soirs de semaine : 5 repas prévus en 10 minutes','Le planner repas des mamans qui reprennent le travail','4 semaines de repas, listes de courses comprises']}};
+let st={idee:'',prix:'',cible:'',r:null,demo:false},busy=false;
+
+const star=(x,y,r)=>{let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.48:r;p+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return p+'Z'};
+let a='';for(let i=0;i<N;i++){const t=Math.PI*(1-i/(N-1));a+=`<path class="s" style="--i:${i}" d="${star(170+146*Math.cos(t),166-146*Math.sin(t),i%6?9:13)}"/>`}
+$('arc').innerHTML=a+'<text id="num" x="170" y="150">?</text><text class="t" x="170" y="176">sur 100</text>';
+let d='';for(let i=0;i<60;i++)d+=`<circle cx="${(i*61.8)%100}%" cy="${(i*37.3+i*i*.7)%100}%" r="${i%9?1:2}" fill="#fff" opacity="${.18+(i%5)*.1}"/>`;$('dust').innerHTML=d;
+const stars=[...document.querySelectorAll('.s')];
+const paint=n=>{const lit=n==null?0:Math.max(1,Math.round(n/100*N));stars.forEach((s,i)=>s.style.fill=i<lit?col((i+1)/N*100):'');$('num').textContent=n==null?'?':n};
+let raf;function climb(n){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return paint(n);const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/1400));paint(Math.round(n*(1-(1-k)**3)));if(k<1)raf=requestAnimationFrame(f)})(t0)}
+const total=r=>Math.round(CR.reduce((s,c)=>s+r.notes[c[0]][0],0)/CR.length);
+function counter(){$('left').textContent=restant==null?'3 analyses offertes par jour':restant?`Il te reste ${restant} analyse${restant>1?'s':''} aujourd'hui`:'Tu as utilisé tes 3 analyses du jour. Reviens demain pour en tester d\'autres.'}
+const top=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function read(){for(const k of['idee','prix','cible'])st[k]=$(k).value.trim()}
+function fill(){for(const k of['idee','prix','cible'])$(k).value=st[k]||''}
+
+function show(anim){
+ const r=st.r;$('f').hidden=!!r;$('res').hidden=!r;
+ if(!r){cancelAnimationFrame(raf);paint(null);$('h1').textContent='Ton idée de produit va-t-elle plaire ?';$('verdict').textContent='Découvre son score sur 100';$('phrase').textContent='Décris la en 3 lignes : je te dis ce qui marche et comment la rendre encore plus désirable.';counter();return}
+ const n=total(r);anim?climb(n):paint(n);$('h1').textContent='Ton score';$('verdict').textContent=verdict(n);$('phrase').textContent=r.phrase;
+ const li=x=>x.map(s=>`<li>${esc(s)}</li>`).join('');
+ $('res').innerHTML=`<div class="card recap"><small>${st.demo?'Exemple d\'analyse':'Ton idée'}</small><b>${esc(st.idee)}</b><small>${esc(st.prix)} €, pour : ${esc(st.cible)}</small></div>
+ <div class="card"><h2>Tes notes en détail</h2><div class="crit">${CR.map(([k,t])=>{const[v,w]=r.notes[k];return`<div><h3><span>${t}</span><span>${v}</span></h3><div class="bar"><i style="width:${v}%;background:${col(v)}"></i></div><p>${esc(w)}</p></div>`}).join('')}</div></div>
+ <div class="card box"><h2>Des produits proches à aller regarder</h2><ul>${li(r.proches)}</ul></div>
+ <div class="two"><div class="card box ok"><h2>Tes points forts</h2><ul>${li(r.forts)}</ul></div><div class="card box am"><h2>Pour aller plus haut</h2><ul>${li(r.ameliorer)}</ul></div></div>
+ <div class="card"><h2>3 titres à tester</h2><div style="margin-top:6px">${r.titres.map((t,i)=>`<div class="ti"><span>${esc(t)}</span><button class="ghost" data-t="${i}">Tester</button></div>`).join('')}</div></div>
+ <div class="card cta"><h2>Il ne te reste plus qu'à créer ton produit</h2><p>Voici comment le créer pas à pas et le rendre visible, même si tu pars de zéro :</p>
+ <ul><li><b>Le Système</b>tu crées ton premier produit numérique pas à pas, en vidéos courtes</li><li><b>Le Studio Cosmic IA</b>l'IA t'aide à le créer de A à Z, avec ta boutique</li><li><b>Starstory Academy</b>tu te fais connaître en stories, sans forcer</li></ul>
+ <a class="btn" href="${PACK}">Je découvre les 3 programmes</a></div>
+ <button class="ghost" id="new" style="width:100%">Analyser une autre idée</button>`;
+ $('new').onclick=()=>{st={idee:'',prix:'',cible:'',r:null,demo:false};fill();show();top()};
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.idee=r.titres[+b.dataset.t];st.r=null;st.demo=false;fill();show();run()});
+}
+
+const err=t=>{$('err').hidden=!t;$('err').textContent=t||''};
+
+async function run(){
+ if(busy)return;read();err();
+ const miss=!st.idee?'idee':!/^\d+([.,]\d{1,2})?$/.test(st.prix)?'prix':!st.cible?'cible':'';
+ if(miss){err({idee:'Écris ton idée pour commencer.',prix:'Indique un prix en chiffres, par exemple 27.',cible:'Dis moi à qui s\'adresse ton produit.'}[miss]);$(miss).focus();return}
+ if(restant===0){err('Tu as utilisé tes 3 analyses du jour. Reviens demain pour en tester d\'autres.');return}
+ busy=true;$('go').disabled=true;$('go').textContent='Analyse en cours…';$('sky').classList.add('busy');stars.forEach(s=>s.style.fill='');$('verdict').textContent='J\'analyse ton idée…';$('phrase').textContent='Je regarde ta promesse, ta cible et ton prix.';top();
+ let ok=false;
+ try{const r=await fetch('/api/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idee:st.idee,prix:st.prix,cible:st.cible})});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===429){restant=0;err(d.error==='plein'?'L\'outil a beaucoup servi aujourd\'hui. Reviens demain pour tester ton idée.':'Tu as utilisé tes 3 analyses du jour. Reviens demain pour en tester d\'autres.')}
+  else if(!r.ok||!d.analyse)throw 0;
+  else{st.r=d.analyse;st.demo=false;if(d.remaining!=null)restant=d.remaining;ok=true}
+ }catch(e){err('L\'analyse n\'a pas abouti. Ton idée est toujours là, réessaie dans un instant.')}
+ busy=false;$('sky').classList.remove('busy');$('go').disabled=false;$('go').textContent='Analyser mon idée';show(ok);
+}
+$('f').onsubmit=e=>{e.preventDefault();run()};
+$('demo').onclick=()=>{if(busy)return;err();st={...DEMO,demo:true};show(true);top()};
+fill();show();
+}
+</script></body></html>
