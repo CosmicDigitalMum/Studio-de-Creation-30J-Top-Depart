@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/Module%20IA.dc.html" },
-    { "source": "/score", "destination": "/score.html" }
+    { "source": "/score", "destination": "/score.html" },
+    { "source": "/calendrier", "destination": "/calendrier.html" }
   ]
 }
