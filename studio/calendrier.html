@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton calendrier de contenu 90 jours</title>
+<meta name="claude:search" content="Outil Cosmic Digital Mum : calendrier de contenu Instagram personnalisé sur 90 jours. L'élève indique son sujet, sa cliente idéale et 3 à 5 douleurs, son offre, ses mots clés, ses jours de publication et ses objectifs (éducatif, viral, cadeau gratuit, offre, storytelling, preuve, engagement). Elle reçoit pour chaque jour coché un post ou une séquence story (80 % posts, 20 % stories) avec hook, idée, plan de légende et appel à l'action.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#24104f;--nuit2:#3a1d78;--v:#8c52ff;--v2:#6a35d9;--lav:#f1eaff;--creme:#fbf8f3;--txt:#2a2233;--doux:#6a6274;--ligne:#e9e1f5;--ok:#2fa56f;
+--VAL:#8c52ff;--HIST:#e0598b;--CONN:#2d8fd6;--COUL:#e8862f;--CONF:#2fa56f;--OFFRE:#c79a1e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--creme);color:var(--txt);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.2}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px}
+input,select,textarea{font:inherit;color:var(--txt);width:100%;padding:12px 14px;border:1.5px solid var(--ligne);border-radius:14px;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--v);box-shadow:0 0 0 3px #8c52ff22}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+/* ciel */
+.sky{background:radial-gradient(ellipse at 50% -20%,#4b2a96 0,var(--nuit) 60%);color:#fff;padding:40px 0 70px;position:relative;overflow:hidden;text-align:center}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.sky .wrap{position:relative}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#cbb8ff;font-weight:600}
+.sky h1{font-size:clamp(28px,5vw,44px);margin:10px 0 10px}
+.sky p{color:#ddd2f7;max-width:560px;margin:0 auto}
+.phases{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.ph{background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:10px 14px;min-width:150px}
+.ph b{display:block;font-size:13px}.ph small{color:#cbb8ff;font-size:12px}
+
+.main{margin-top:-44px;position:relative;padding-bottom:60px}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 40px -18px #24104f40;padding:24px}
+.card+.card{margin-top:16px}
+
+/* formulaire */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+label small{font-weight:400;color:var(--doux)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{background:var(--lav);color:var(--v2);padding:9px 14px;font-weight:600;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--v);color:#fff}
+.btn{background:var(--v);color:#fff;font-weight:700;padding:14px 24px;font-size:15px;box-shadow:0 8px 20px -8px #8c52ffaa}
+.btn:hover{background:var(--v2)}
+.btn.ghost{background:var(--lav);color:var(--v2);box-shadow:none}
+.btn.sm{padding:9px 14px;font-size:13px}
+.center{text-align:center}
+.err{color:#c23b5a;font-size:13px;margin-top:10px}
+
+/* tableau de bord */
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.hello h2{font-size:22px}.hello p{color:var(--doux);font-size:13px}
+.prog{flex:1;min-width:220px}
+.bar{height:10px;background:var(--lav);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v),#c79aff);border-radius:99px;transition:width .4s}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:150px;background:#fff;border:1.5px solid var(--ligne);border-radius:16px;padding:10px 12px;text-align:left}
+.tabs button b{display:block;font-size:13px}.tabs button small{color:var(--doux);font-size:12px}
+.tabs button[aria-pressed=true]{border-color:var(--v);background:var(--lav)}
+.weeks{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.weeks button{background:#fff;border:1.5px solid var(--ligne);color:var(--doux);padding:7px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.weeks button[aria-pressed=true]{background:var(--v);color:#fff;border-color:var(--v)}
+.weeks button.full{border-color:var(--ok);color:var(--ok)}
+.weeks button.full[aria-pressed=true]{background:var(--ok);color:#fff}
+.goal{margin:14px 0;background:var(--nuit);color:#fff;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.goal .ico{font-size:26px}
+.goal b{display:block;font-family:'Playfair Display',serif;font-size:18px}
+.goal small{color:#d9ccf7}
+
+.days{display:grid;gap:12px}
+.day{background:#fff;border-radius:18px;border:1.5px solid var(--ligne);padding:16px;display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:start;transition:.2s}
+.day.today{border-color:var(--v);box-shadow:0 0 0 3px #8c52ff22}
+.day.done{opacity:.62}
+.day.done .hook{text-decoration:line-through;text-decoration-color:#8c52ff66}
+.date{text-align:center;background:var(--lav);border-radius:14px;padding:8px 4px}
+.date b{display:block;font-size:20px;color:var(--v2);font-family:'Playfair Display',serif}
+.date small{font-size:11px;color:var(--doux);text-transform:capitalize;display:block}
+.date em{font-style:normal;font-size:10px;font-weight:700;color:var(--v);display:block;margin-top:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
+.tag.f{background:#f3eefc;color:var(--nuit2)}
+.tag.re{background:#fff4dc;color:#94700b}
+.hook{font-weight:700;font-size:15px}
+.idea{color:var(--doux);font-size:13px;margin-top:4px}
+.story{margin-top:8px;font-size:13px;background:var(--creme);border-radius:10px;padding:7px 10px}
+.story b{color:var(--v2)}
+.act{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.chk{width:34px;height:34px;border-radius:10px;border:2px solid var(--ligne);background:#fff;color:#fff;font-size:18px;display:grid;place-items:center}
+.done .chk{background:var(--ok);border-color:var(--ok)}
+.more{background:none;color:var(--v2);font-weight:600;font-size:12px;padding:4px 2px;text-decoration:underline}
+.rest .hook{font-weight:600;color:var(--doux)}
+.bilan{border-color:#c79a1e}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--doux)}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border-radius:50%}
+
+/* fenêtre détail */
+dialog{margin:auto;border:0;border-radius:24px;max-width:620px;width:calc(100% - 24px);padding:0;box-shadow:0 30px 80px -20px #24104f88}
+dialog::backdrop{background:#24104fa8}
+.dh{background:var(--nuit);color:#fff;padding:20px 22px}
+.dh small{color:#cbb8ff;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.dh h3{font-size:22px;margin-top:6px}
+.db{padding:20px 22px;display:grid;gap:14px}
+.blk{background:var(--creme);border-radius:14px;padding:12px 14px}
+.blk h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--v2);margin-bottom:4px}
+.blk p{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.df{padding:0 22px 22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--nuit);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;transition:.3s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+#print{display:none}
+
+@media (max-width:640px){
+ .grid{grid-template-columns:1fr}
+ .day{grid-template-columns:52px 1fr;}
+ .act{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+ .card{padding:18px}
+ .tabs button{min-width:0;padding:8px 10px}
+ .tabs button small{display:none}
+ .sky .phases{display:none}
+ .sky{padding-bottom:60px}
+}
+@media print{
+ body{background:#fff;font-size:10px}
+ body>*:not(#print){display:none!important}
+ #print{display:block}
+ #print h1{font-size:18px;margin-bottom:4px}
+ #print p{margin-bottom:8px}
+ #print table{width:100%;border-collapse:collapse}
+ #print th,#print td{border:1px solid #ddd;padding:4px 5px;vertical-align:top;text-align:left}
+ #print th{background:#f1eaff}
+ #print tr{page-break-inside:avoid}
+ #print .ph-row td{background:#24104f;color:#fff;font-weight:700}
+}
+.step{display:flex;align-items:center;gap:10px;margin:26px 0 12px;padding-top:18px;border-top:1px solid var(--ligne)}
+.step:first-of-type{border-top:0;padding-top:4px}
+.step .num{width:30px;height:30px;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.step h3{font-size:20px}
+.pains{display:grid;gap:8px}
+.rule{margin-top:12px;font-size:13px;background:#fff4f4;color:#8a2d45;border-radius:12px;padding:10px 12px}
+.checks{display:flex;gap:8px;flex-wrap:wrap}
+.ck{display:inline-flex;margin:0;font-weight:600;cursor:pointer}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.ck span{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--lav);color:var(--v2);border:1.5px solid transparent;font-size:13px}
+.ck input:checked+span{background:var(--v);color:#fff}
+.ck input:focus-visible+span{outline:3px solid #8c52ff55}
+.checks.obj{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck.big span{border-radius:14px;padding:10px 12px;background:#fff;border-color:var(--ligne);color:var(--txt);width:100%;align-items:flex-start;flex-wrap:wrap}
+.ck.big span i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
+.ck.big span b{font-size:13px}
+.ck.big span small{width:100%;font-weight:400;color:var(--doux);font-size:12px;padding-left:18px}
+.ck.big input:checked+span{background:var(--lav);border-color:var(--v);color:var(--txt)}
+.ck.big input:not(:checked)+span{opacity:.55}
+.mix{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--doux)}
+.mix span{display:flex;align-items:center;gap:5px}.mix i{width:10px;height:10px;border-radius:50%}
+.ctaL{margin-top:8px;font-size:13px;font-weight:600;color:var(--v2)}
+.day.isstory{background:linear-gradient(180deg,#fdfbff,#f6f0ff)}
+.day.rest .hook{color:var(--doux);font-weight:600}
+#dObj{padding:10px 12px;font-size:14px}
+@media (max-width:640px){.checks.obj{grid-template-columns:1fr}}
+.day.mini{display:block;padding:10px 16px;background:#faf8fc;border-style:dashed}.day.mini .mdate{font-size:12px;font-weight:700;color:var(--v2);text-transform:capitalize}.day.mini .idea{margin-top:2px}
+.hint{font-size:13px;color:var(--doux);margin:0 0 10px}
+#best{padding:12px 14px}
+
+.stories{margin-top:22px;padding:16px;border-radius:20px;background:#fff1f7;border:1.5px dashed #f0b6d1;display:grid;gap:12px}
+.stories:empty{display:none}
+.stories h3{margin:0;font-family:'Playfair Display',serif;color:#b8336f;font-size:20px}
+.stories .hint{margin:0}
+.stories .day.isstory{background:#fff}
+.etapes{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.5}
+.etapes li{margin:2px 0}
+
+.storybox{margin-top:12px;background:#fff1f7;border:1.5px solid #f0b6d1;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5}
+.storybox b{color:#b8336f}
+</style>
+</head>
+<body>
+<header class="sky">
+ <canvas id="stars" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="kicker">Cosmic Digital Mum ✨ Outil de la formation</div>
+  <h1>Ton calendrier de contenu<br>sur 90 jours</h1>
+  <p>Chaque jour où tu publies, tu sais quoi poster, avec quel objectif, quel hook et quel appel à l'action. Construit à partir des douleurs de ta cliente idéale.</p>
+  <div class="phases">
+   <div class="ph"><b>📱 80 % de posts</b><small>Reels, carrousels, photos</small></div>
+   <div class="ph"><b>💬 20 % de stories</b><small>Séquences guidées</small></div>
+   <div class="ph"><b>🎯 7 objectifs</b><small>Tu choisis ton mix</small></div>
+  </div>
+ </div>
+</header>
+
+<main class="main wrap">
+
+ <section class="card" id="setup">
+  <h2 style="font-size:24px">Personnalise ton calendrier</h2>
+  <p style="color:var(--doux);margin:6px 0 4px">Plus tes réponses sont précises, plus tes idées de contenus le seront. Tu pourras tout modifier ensuite.</p>
+  <form id="f" novalidate>
+
+   <div class="step"><span class="num">1</span><h3>Toi</h3></div>
+   <div class="grid">
+    <div><label for="prenom">Ton prénom</label><input id="prenom" maxlength="30" placeholder="Ex : Julie"></div>
+    <div><label for="domaine">Ton sujet <small>(écris le comme dans une phrase, avec « la », « le », « l' » ou « les » devant)</small></label><input id="domaine" maxlength="70" placeholder="Ex : l'organisation des repas, le sommeil de bébé"></div>
+    <div class="full"><label for="declic">Ton déclic <small>(le moment qui t'a fait changer, en une phrase)</small></label><input id="declic" maxlength="160" placeholder="Ex : le soir où j'ai jeté le dîner pour la 3e fois de la semaine"></div>
+    <div class="full"><label for="preuve">Ta preuve <small>(facultatif : élèves, clientes, personnes accompagnées, résultats)</small></label><input id="preuve" maxlength="120" placeholder="Ex : plus de 200 mamans ont déjà testé ma méthode"></div>
+   </div>
+
+   <div class="step"><span class="num">2</span><h3>Ta cliente idéale</h3></div>
+   <div class="grid">
+    <div class="full"><label for="avatar">Qui est elle ? <small>(au pluriel)</small></label><input id="avatar" maxlength="80" placeholder="Ex : mamans qui travaillent et rentrent épuisées le soir"></div>
+    <div class="full"><label>Ses douleurs <small>(3 minimum, 5 maximum). Écris chaque douleur comme une scène vécue, en commençant par « Tu »</small></label>
+     <div class="pains" id="pains">
+      <input data-i="0" maxlength="140" placeholder="Ex : Tu ouvres le frigo à 19 h et tu n'as aucune idée de ce que tu vas faire à manger">
+      <input data-i="1" maxlength="140" placeholder="Ex : Tu dépenses une fortune en courses et la moitié finit à la poubelle">
+      <input data-i="2" maxlength="140" placeholder="Ex : Tu culpabilises de commander encore une pizza">
+      <input data-i="3" maxlength="140" placeholder="Douleur 4 (facultatif)">
+      <input data-i="4" maxlength="140" placeholder="Douleur 5 (facultatif)">
+     </div></div>
+    <div class="full"><label for="desir">Ce dont elle rêve <small>(sans le « Tu »)</small></label><input id="desir" maxlength="100" placeholder="Ex : avoir plus de temps pour elle et pouvoir être présente pour ses enfants"></div>
+   </div>
+
+   <div class="step"><span class="num">3</span><h3>Ton offre et tes mots clés</h3></div>
+   <div class="grid">
+    <div><label for="produit">Le nom de ton offre</label><input id="produit" maxlength="60" placeholder="Ex : Mon planner repas zen"></div>
+    <div><label for="transfo">Sa transformation finale</label><input id="transfo" maxlength="100" placeholder="Ex : des repas prêts sans charge mentale"></div>
+    <div><label for="lead">Ton lead magnet / freebie <small>(comme tu l'annonces à ton audience)</small></label><input id="lead" maxlength="60" placeholder="Ex : mon guide gratuit des repas de la semaine"></div>
+    <div><label for="motLead">Le mot à commenter pour recevoir ton lead magnet</label><input id="motLead" maxlength="15" placeholder="Ex : GUIDE"></div>
+    <div><label for="motOffre">Le mot à commenter pour recevoir les infos de ton offre</label><input id="motOffre" maxlength="15" placeholder="Ex : INFOS"></div>
+    <p class="hint full" style="margin-top:-4px">Chaque appel à l'action sert à récupérer un email (ton lead magnet) ou à présenter ton offre. Choisis des mots courts et faciles à écrire. Sans lead magnet, tous tes appels à l'action renvoient vers ton offre.</p>
+   </div>
+   <p class="rule">🛑 Règle Cosmic : on ne parle jamais de son offre ni de son prix dans un hook. L'offre arrive dans la légende ou en story, avec ton mot clé.</p>
+
+   <div class="step"><span class="num">4</span><h3>Ton calendrier</h3></div>
+   <div class="grid">
+    <div><label for="debut">Date de ton jour 1</label><input id="debut" type="date"></div>
+    <div><label>Le format de ton contenu</label>
+     <div class="seg" id="visage"><button type="button" data-v="oui" aria-pressed="true">Face caméra</button><button type="button" data-v="non">Sans visage</button><button type="button" data-v="mix">Les 2</button></div></div>
+    <div class="full"><label>Coche les jours où tu publies un post <small>(tes stories, elles, c'est tous les jours)</small></label>
+     <div class="checks" id="jours"></div></div>
+    <div class="full"><label>Les objectifs de tes contenus</label>
+     <p class="hint">💡 Varie tes contenus : garde tout coché, l'outil répartit pour toi. Chaque semaine, tu testes 2 ou 3 objectifs seulement, pour voir ce qui marche, et le mix change d'une semaine à l'autre. Décoche seulement ce que tu ne veux vraiment pas faire.</p>
+     <div class="checks obj" id="objs"></div></div>
+    <div class="full"><label for="best">Le type de contenu qui marche le mieux sur ton compte aujourd'hui</label><select id="best"></select><p class="hint" style="margin-top:6px">S'il y en a un, l'outil le remet plus souvent, une semaine sur deux.</p></div>
+   </div>
+
+   <div class="center" style="margin-top:24px"><button class="btn" type="submit">Créer mon calendrier ✨</button>
+   <div class="err" id="ferr" hidden></div></div>
+  </form>
+ </section>
+
+ <section id="cal" class="hidden">
+  <div class="card">
+   <div class="top">
+    <div class="hello"><h2 id="hello"></h2><p id="sub"></p></div>
+    <div class="prog"><small id="progt" style="font-weight:600"></small><div class="bar"><i id="progb"></i></div></div>
+   </div>
+   <div class="mix" id="mix"></div>
+   <div class="tools" style="margin-top:14px">
+    <button class="btn sm" id="bPdf">📄 Mon calendrier en PDF</button>
+    <button class="btn sm ghost" id="bToday">📍 Aujourd'hui</button>
+    <button class="btn sm ghost" id="bEdit">✏️ Mes infos</button>
+    <button class="btn sm ghost" id="bCsv">⬇️ Tableur</button>
+    <button class="btn sm ghost" id="bPrint">🖨️ Imprimer</button>
+   </div>
+   <p class="hint" style="margin:10px 0 0">💻 Pour l'avoir aussi sur ton ordinateur : crée ton PDF puis envoie le toi par email. Ton calendrier reste aussi enregistré ici, sur cet appareil.</p>
+   <div class="storybox">📱 <b>Tes stories, c'est tous les jours</b> (95 % du temps), pour créer du lien avec ton audience : ton quotidien, tes coulisses, un sondage, une question. Une fois par semaine, le calendrier te donne en plus une séquence story précise, dans le bloc rose.</div>
+   <div class="weeks" id="weeks" style="margin-top:16px"></div>
+   <div class="goal" id="goal"></div>
+   <div class="days" id="days"></div>
+   <div class="stories" id="stories"></div>
+  </div>
+ </section>
+</main>
+
+<dialog id="dlg">
+ <div class="dh"><small id="dDate"></small><h3 id="dHook"></h3></div>
+ <div class="db" id="dBody"></div>
+ <div class="df">
+  <div class="row"><button class="btn sm" id="dIa">🤖 Préparer ma légende avec l'IA</button><button class="btn sm ghost" id="dHookCp">Copier le hook</button></div>
+  <div class="row"><button class="btn sm ghost" id="dSwap">🔄 Autre idée</button><button class="btn sm ghost" id="dClose">Fermer</button></div>
+ </div>
+</dialog>
+<div class="toast" id="toast"></div>
+<div id="print"></div>
+
+<script>
+// ─── Objectifs ────────────────────────────────────────────────────
+// poids : part dans les posts du feed (avant filtre des objectifs cochés)
+const OBJ={
+ EDU:{n:'Éducatif',c:'#8c52ff',p:5,d:'Apporter de la valeur concrète'},
+ VIRAL:{n:'Viral',c:'#e0598b',p:4,d:'Toucher, faire partager, élargir ta portée'},
+ LEAD:{n:'Lead magnet',c:'#2d8fd6',p:3,d:'Faire inscrire à ton lead magnet (freebie)'},
+ VENTE:{n:'Offre',c:'#c79a1e',p:3,d:'Donner envie de ta solution, sans pression'},
+ HIST:{n:'Storytelling',c:'#e8862f',p:2,d:'Créer le lien avec ton histoire'},
+ PREUVE:{n:'Preuve',c:'#2fa56f',p:2,d:'Rassurer avec des résultats'},
+ ENGAGE:{n:'Engagement',c:'#5b6bd6',p:2,d:'Faire réagir ta communauté'}
+};
+const ORDRE_STORY=['VENTE','ENGAGE','VENTE','PREUVE','VENTE','LEAD','VENTE','HIST','VENTE','EDU','VENTE','VIRAL'];
+
+// ─── Banque d'idées ───────────────────────────────────────────────
+// {D} douleur du jour, {Dpov} douleur pour un POV, {desir}, {transfo}, {domaine}, {avatar}, {declic}, {preuve}, {lead}, {douleurs} liste de toutes les douleurs
+// f : format · h : hook · i : idée · c : appel à l'action · q : question
+const IDEES={
+ EDU:[
+  {f:'Carrousel',h:'{D} ? Voici 3 choses à changer dès aujourd\'hui 👇',i:'3 conseils concrets sur {domaine} qui répondent à cette douleur, un par slide. Dernière slide : ton appel à l\'action.',c:'enregistre'},
+  {f:'Reel',h:'POV : {Dpov}, et tu découvres enfin l\'astuce qui change tout 👇',i:'Ouvre sur la scène de la douleur avec le texte POV à l\'écran, puis montre l\'astuce en 3 plans courts, une étape par plan.',c:'lead'},
+  {f:'Reel',h:'Tu fais sûrement cette erreur sans le savoir 👀',i:'Montre une erreur fréquente des {avatar} avec {domaine}, pourquoi elle les bloque, puis la bonne façon de faire.',c:'enregistre'},
+  {f:'Carrousel',h:'Tu veux {desir} ? Commence par ces 5 étapes 👇',i:'Ta méthode en 5 étapes simples, une par slide.',c:'enregistre'},
+  {f:'Reel',h:'Tu as 30 secondes ? Je te montre comment je règle ça 👇',i:'Démonstration rapide d\'une astuce qui soulage cette douleur : {D2}. Texte à l\'écran à chaque étape.',c:'partage'},
+  {f:'Carrousel',h:'Tu penses que c\'est compliqué ? Mythe ou réalité 👇',i:'3 idées reçues sur {domaine}, et la réalité pour chacune.',c:'reponse',q:'Tu y croyais, toi ?'},
+  {f:'Post',h:'Tu as besoin d\'entendre ça aujourd\'hui 💜',i:'Une phrase forte sur {domaine}, sur un fond à tes couleurs. En légende, explique pourquoi elle compte.',c:'partage'},
+  {f:'Reel',h:'{D} ? Fais ce petit test 👇',i:'Un test ou un petit geste simple à faire tout de suite, montré dans ton quotidien.',c:'enregistre'}
+ ],
+ VIRAL:[
+  {f:'Reel',h:'POV : {Dpov} 😅',i:'Vidéo d\'ambiance qui montre la scène telle qu\'elle la vit, sur un son tendance. Le texte POV à l\'écran suffit.',c:'partage'},
+  {f:'Reel',h:'POV : {D2}, et tu fais semblant que tout va bien 🙃',i:'Une scène du quotidien filmée simplement, sourire forcé, son tendance. Le texte POV à l\'écran suffit.',c:'partage'},
+  {f:'Carrousel',h:'Tu te reconnais ? 🙋‍♀️',i:'Les douleurs de ta cliente, une par slide : {douleurs}. Dernière slide : « Si tu as dit oui à 3 d\'entre elles, ce post est pour toi. »',c:'reponse',q:'Combien en as tu ? Dis le moi en commentaire'},
+  {f:'Reel',h:'{D}… et personne autour de toi ne comprend 😮‍💨',i:'Une scène vraie et précise, filmée simplement, avec une émotion forte. Pas de conseil : juste « je te comprends ».',c:'partage'},
+  {f:'Post',h:'Tu as le droit de vouloir {desir} 💜',i:'Une image douce et une légende qui déculpabilise. Très émotionnel.',c:'partage'},
+  {f:'Reel',h:'Tu connais forcément une amie qui vit ça 👇',i:'Une situation drôle et vraie que vivent les {avatar}, en remix d\'un son tendance.',c:'identifie'},
+  {f:'Reel',h:'Tu te souviens du jour où tu as compris que tu méritais mieux ? 🥹',i:'Plans d\'ambiance lents, musique douce, une phrase à l\'écran. Parle d\'émotion pure, pas de méthode.',c:'partage'}
+ ],
+ LEAD:[
+  {f:'Reel',h:'{D} ? J\'ai préparé quelque chose pour toi 🎁',i:'Présente {lead} comme la première solution à cette douleur. Montre 2 ou 3 pages en aperçu.',c:'lead'},
+  {f:'Reel',h:'POV : {Dpov}… et tu reçois enfin {lead} 🎁',i:'La scène de la douleur en texte POV, puis un aperçu de {lead} qui la soulage (2 ou 3 pages à l\'écran).',c:'lead'},
+  {f:'Carrousel',h:'Tu veux {desir} sans te prendre la tête ? Commence ici 👇',i:'Donne 2 extraits de {lead} en slides, puis invite à recevoir la version complète.',c:'lead'},
+  {f:'Post',h:'{D} ? Voici la liste que j\'aurais aimé avoir 👇',i:'Une image de {lead} (mockup) et en légende ce qu\'il contient, en 3 points.',c:'lead'},
+  {f:'Reel',h:'Tu ne sais pas par où commencer ? 👇',i:'Les 3 premières choses à faire, puis « tout est détaillé dans mon cadeau ».',c:'lead'}
+ ],
+ VENTE:[
+  {f:'Reel',h:'{D} ? Il existe une autre façon de faire, je t\'explique 👇',i:'Le problème, ce que tu as compris, puis la transformation : {transfo}. Ton offre est présentée seulement dans la légende.',c:'offre'},
+  {f:'Reel',h:'POV : tu as enfin décidé de t\'occuper de toi ✨',i:'Le « après » en plans doux : ce qui a changé dans sa journée grâce à {transfo}. Ton offre est présentée seulement dans la légende.',c:'offre'},
+  {f:'Carrousel',h:'Tu imagines ta vie avec {transfo} ? ✨',i:'Projection dans le « après » : une journée type de ta cliente, slide par slide. L\'offre arrive à la dernière slide.',c:'offre'},
+  {f:'Reel',h:'Tu repousses encore ? Ce message est pour toi 💜',i:'Un message doux, comme à une amie, qui répond à sa peur principale. Sans pression.',c:'offre'},
+  {f:'Carrousel',h:'Tu te demandes si c\'est fait pour toi ? 👇',i:'« C\'est pour toi si… » et « Ce n\'est pas pour toi si… », très honnête.',c:'offre'},
+  {f:'Reel',h:'{D} ? Voilà ce qui a tout changé pour moi 👇',i:'Ton déclic ({declic}), ce que tu as mis en place, et ce que tu proposes aujourd\'hui pour aller plus vite.',c:'offre'}
+ ],
+ HIST:[
+  {f:'Reel',h:'Tu veux savoir le jour où tout a basculé pour moi ? 💔',i:'Raconte ton déclic avec la méthode du V : ta situation, le problème, le déclic ({declic}), la transformation.',c:'abonne'},
+  {f:'Reel',h:'POV : tu es moi il y a quelques années, et {Dpov} 💔',i:'Ton « avant » en plans d\'ambiance avec le texte POV, puis ton déclic ({declic}) en une phrase à l\'écran.',c:'abonne'},
+  {f:'Carrousel',h:'Tu penses être la seule à vivre ça ? Moi aussi, je suis passée par là',i:'Ton « avant » en 3 slides, puis ce qui a changé. Une émotion par slide.',c:'abonne'},
+  {f:'Post',h:'Tu ne me connais pas encore ? Voici pourquoi je fais tout ça',i:'Une photo de toi ou de ton univers et ton pourquoi en légende. Pense à l\'épingler.',c:'reponse',q:'Et toi, qu\'est ce qui t\'a amenée ici ?'},
+  {f:'Reel',h:'Tu veux voir à quoi ressemble ma vie maintenant ? ✨',i:'Ta journée aujourd\'hui, en plans courts, avec ce qui a changé par rapport à avant.',c:'abonne'},
+  {f:'Reel',h:'Tu doutes de toi ? Moi aussi, j\'ai failli abandonner',i:'Le moment où tu as voulu tout arrêter, et ce qui t\'a fait continuer.',c:'abonne'}
+ ],
+ PREUVE:[
+  {f:'Carrousel',h:'Tu veux lire le message que j\'ai reçu ce matin ? 🥹',i:'Capture d\'un retour (avec son accord, sans nom de famille), puis ce qu\'il montre.',c:'offre'},
+  {f:'Reel',h:'POV : tu lis le message d\'une cliente et tu as les larmes aux yeux 🥹',i:'Toi qui lis un retour sur ton téléphone (capture floutée, sans nom de famille), puis ce qu\'il montre en une phrase.',c:'offre'},
+  {f:'Reel',h:'Tu veux voir ce qui a changé pour elle ? ✨',i:'La transformation d\'une cliente : son temps, sa sérénité, sa charge mentale. Jamais d\'argent.',c:'offre'},
+  {f:'Post',h:'Tu doutes encore ? Regarde ça 👀',i:'Un collage de retours. En légende : {preuve}.',c:'offre'},
+  {f:'Carrousel',h:'Tu te demandes pourquoi ça marche ? 3 raisons 👇',i:'3 raisons simples, chacune illustrée par un exemple réel.',c:'offre'}
+ ],
+ ENGAGE:[
+  {f:'Post',h:'Tu es plutôt team A ou team B ?',i:'Deux habitudes liées à {domaine}, côte à côte. Partage ton choix d\'abord.',c:'reponse',q:'Réponds A ou B en commentaire'},
+  {f:'Post',h:'POV : {Dpov}. Toi aussi ? 👇',i:'Une image simple avec le texte POV. En légende, raconte d\'abord ta propre version de cette scène.',c:'reponse',q:'Dis moi en commentaire si ça t\'arrive aussi'},
+  {f:'Post',h:'{D} ? Raconte moi en commentaire 👇',i:'Une image simple avec la question. En légende, partage d\'abord ta propre expérience.',c:'reponse',q:'Raconte moi, je lis tout'},
+  {f:'Carrousel',h:'Tu veux m\'aider à créer mon prochain contenu ?',i:'3 questions à ta communauté sur ses galères. Leurs réponses deviennent tes prochains posts.',c:'reponse',q:'Réponds en commentaire'},
+  {f:'Post',h:'Tu as eu une petite victoire cette semaine ? ✨',i:'Partage la tienne d\'abord, puis invite à partager.',c:'reponse',q:'Ta victoire en commentaire 👇'}
+ ]
+};
+const STORIES={
+ VENTE:{h:'Séquence offre en 5 stories',i:'1. La douleur : « {D} ? » 2. Ton déclic. 3. La solution que tu proposes : {produit}. 4. Une preuve ou un retour. 5. Sticker lien ou « Réponds {motOffre} ».',c:'offre'},
+ ENGAGE:{h:'Séquence sondage et questions',i:'1. Sondage : « Ça t\'arrive aussi ? {D} » 2. Ta réponse aux résultats. 3. Boîte à questions sur {domaine}.',c:'reponse',q:'Réponds au sondage'},
+ PREUVE:{h:'Séquence retours clientes',i:'3 captures de retours (sans nom de famille), puis une story « Tu veux la même chose ? » avec ton mot clé.',c:'offre'},
+ LEAD:{h:'Séquence mini tuto',i:'Une astuce en 3 stories, puis « La suite est dans {lead} : réponds {motLead} et je te l\'envoie ».',c:'lead'},
+ HIST:{h:'Séquence coulisses',i:'Ta journée en 4 stories : ton espace, ce que tu crées, un moment perso, et une phrase sur pourquoi tu fais ça.',c:'reponse',q:'Réponds avec un cœur si tu veux la suite'},
+ EDU:{h:'Séquence astuce du jour',i:'Une astuce en 3 stories écrites, sur un fond à tes couleurs, puis un sondage « Utile ? ».',c:'enregistre'},
+ VIRAL:{h:'Séquence partage',i:'Repartage ton dernier reel avec un sticker « nouveau post » et un sondage qui reprend la douleur.',c:'partage'}
+};
+// La question d'engagement fait partie du contenu ; l'appel à l'action final reste lead magnet ou offre.
+Object.values(IDEES).forEach(l=>l.forEach(x=>{if(x.q)x.i+=' Ta question avant l\'appel à l\'action : « '+x.q.replace(/ ?👇$/,'')+' ».'}));
+Object.values(STORIES).forEach(x=>{if(x.q)x.i+=' Sur la dernière story : « '+x.q+' », puis ton appel à l\'action.'});
+const LEGENDES={
+ EDU:'1. Une première phrase différente du hook. 2. La douleur en 2 lignes. 3. Tes conseils, un par ligne. 4. Une phrase qui encourage. 5. L\'appel à l\'action.',
+ VIRAL:'1. La scène racontée, au présent. 2. L\'émotion. 3. Un retournement doux (« et si… »). 4. L\'appel à partager.',
+ LEAD:'1. La douleur. 2. Ce que tu as vécu. 3. Ce que contient ton lead magnet, en 3 points. 4. Ton mot clé.',
+ VENTE:'1. La douleur. 2. Ton déclic. 3. Ce que tu as trouvé. 4. La transformation. 5. Une preuve. 6. Ton mot clé. Pas de prix, ou presque jamais.',
+ HIST:'La méthode du V : ta situation, le problème, le déclic, la transformation. Puis l\'appel à l\'action.',
+ PREUVE:'1. Où en était ta cliente. 2. Ce qu\'elle a fait. 3. Ce qui a changé (temps, sérénité). 4. Ton mot clé.',
+ ENGAGE:'1. Ta propre réponse d\'abord. 2. La question. 3. L\'invitation à commenter.'
+};
+
+function planLegende(o){
+ const p=S.info&&S.info.preuve;
+ return LEGENDES[o]+(p?' Juste avant l\'appel à l\'action, glisse ta preuve : « '+net(p)+' ».':'');
+}
+// ─── État ─────────────────────────────────────────────────────────
+const $=id=>document.getElementById(id);
+const CLE='cosmic-cal90-v2';
+let S={info:null,fait:{},change:{}};
+try{const d=JSON.parse(localStorage.getItem(CLE)||'null');if(d&&d.info)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
+let PLAN=[],vueSem=0,dlgJour=null;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
+const low=t=>t?t.charAt(0).toLowerCase()+t.slice(1):t;
+const net=t=>String(t||'').trim().replace(/[.?!…\s]+$/,'');
+
+function remplir(t,j){
+ const I=S.info,P=I.douleurs,k=j?j.dIdx:0;
+ const D=cap(net(P[k%P.length])),D2=low(net(P[(k+1)%P.length]));
+ return t.replace(/\{Dpov\}/g,low(D)).replace(/\{D2\}/g,D2).replace(/\{D\}/g,D)
+  .replace(/\{douleurs\}/g,P.map(x=>'« '+net(x)+' »').join(', '))
+  .replace(/\{desir\}/g,I.desir||'plus de sérénité').replace(/\{transfo\}/g,I.transfo).replace(/\{domaine\}/g,I.domaine)
+  .replace(/\{avatar\}/g,I.avatar).replace(/\{declic\}/g,I.declic||'ton déclic').replace(/\{preuve\}/g,I.preuve||'tes meilleurs retours')
+  .replace(/\{lead\}/g,I.lead||'mon guide gratuit').replace(/\{produit\}/g,I.produit)
+  .replace(/\{motLead\}/g,I.motLead).replace(/\{motOffre\}/g,I.motOffre);
+}
+// Chaque appel à l'action fait une seule chose : recevoir le lead magnet (on récupère l'email) ou les infos de l'offre.
+function cta(t,q,j){
+ const I=S.info,o=j?j.o:'';
+ let type=t==='offre'?'offre':'lead';
+ if(type==='lead'&&['HIST','PREUVE'].includes(o)&&j&&j.dIdx%2)type='offre';
+ if(type==='lead'&&!I.lead)type='offre';
+ return type==='lead'?'Commente « '+I.motLead+' » et je t\'envoie '+I.lead+' en privé 🎁'
+  :'Commente « '+I.motOffre+' » et je t\'envoie toutes les infos en privé 💜';
+}
+
+// ─── Génération ───────────────────────────────────────────────────
+// Mix de la semaine : peu d'objectifs à la fois pour pouvoir tester, et jamais le même mix 2 semaines de suite.
+// Les 4 premiers éléments font la semaine type (un objectif doublé + 2 autres).
+const RECETTES=[
+ ['HIST','VIRAL','HIST','EDU','LEAD','ENGAGE','VENTE'],
+ ['EDU','LEAD','EDU','VIRAL','HIST','VENTE','ENGAGE'],
+ ['VIRAL','HIST','VIRAL','VENTE','EDU','LEAD','PREUVE'],
+ ['EDU','PREUVE','EDU','LEAD','VIRAL','HIST','ENGAGE'],
+ ['HIST','VIRAL','HIST','VENTE','EDU','LEAD','PREUVE'],
+ ['VIRAL','EDU','VIRAL','LEAD','HIST','VENTE','ENGAGE'],
+ ['EDU','HIST','EDU','VENTE','VIRAL','PREUVE','LEAD'],
+ ['VIRAL','ENGAGE','VIRAL','PREUVE','EDU','LEAD','HIST']
+];
+const REPLI=['EDU','VIRAL','HIST','VENTE','LEAD','PREUVE','ENGAGE'];
+function objsDispo(){
+ const I=S.info;let o=I.objs.length?I.objs.slice():Object.keys(OBJ);
+ if(!I.lead)o=o.filter(x=>x!=='LEAD');
+ return o.length?o:['EDU'];
+}
+function mixSemaine(w,f,dispo){
+ const I=S.info;let r=RECETTES[w%RECETTES.length].slice();r=[r[0],r[1],r[3],r[2]].concat(r.slice(4));
+ if(I.best&&dispo.includes(I.best)&&w%2===1){const p=r[0];r=r.map(x=>x===p?I.best:(x===I.best?p:x))}
+ const sub=x=>{if(dispo.includes(x)&&!(x==='PREUVE'&&!I.preuve&&w<4))return x;return REPLI.find(y=>dispo.includes(y)&&y!==x)||dispo[0]};
+ const out=[];for(let i=0;out.length<f;i++)out.push(sub(r[i%r.length]));
+ for(let i=1;i<out.length;i++)if(out[i]===out[i-1]){const k=out.findIndex((x,m)=>m>i&&x!==out[i]);if(k>0)[out[i],out[k]]=[out[k],out[i]]}
+ return out;
+}
+function construire(){
+ const I=S.info,debut=new Date(I.debut+'T12:00:00'),dispo=objsDispo();
+ const plan=[];let pub=0;
+ for(let n=0;n!==90;n++){
+  const d=new Date(debut);d.setDate(debut.getDate()+n);
+  const j={n:n+1,d,sem:Math.floor(n/7),bilan:n===29||n===59||n===89,pub:I.jours.includes(d.getDay())};
+  if(j.pub)pub++;
+  plan.push(j);
+ }
+ // Une séquence story par semaine dès la semaine 1 (sur le 2e jour de publication), pour parler de l'offre dès le début.
+ for(let w=0;w!==13;w++){const js=plan.filter(j=>j.sem===w&&j.pub);if(js.length>=2)js[1].story=true;else if(js.length===1&&w%2===0)js[0].story=true}
+ const ptr={},sto=ORDRE_STORY.filter(o=>dispo.includes(o));if(!sto.length)sto.push(dispo[0]);let si=0,pc=0;
+ for(let w=0;w!==13;w++){
+  const js=plan.filter(j=>j.sem===w&&j.pub),feed=js.filter(j=>!j.story);
+  const mix=mixSemaine(w,feed.length,dispo);let k=0;
+  js.forEach(j=>{
+   let o=j.story?sto[si++%sto.length]:mix[k++];
+   const ch=S.change[j.n];if(ch&&dispo.includes(ch.o))o=ch.o;
+   j.o=o;j.dIdx=pc++;
+   if(j.story){j.idee=STORIES[o]}
+   else{const L=IDEES[o];ptr[o]=ptr[o]||0;let t=ptr[o]++;if(ch&&ch.o===o&&ch.t!=null)t=ch.t;j.t=t%L.length;j.idee=L[j.t]}
+  });
+ }
+ return plan;
+}
+
+// ─── Affichage ────────────────────────────────────────────────────
+const fmtJ=d=>d.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','');
+const fmtM=d=>d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','');
+const fmtLong=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const jourDuJour=()=>{const a=new Date();a.setHours(12,0,0,0);return Math.round((a-new Date(S.info.debut+'T12:00:00'))/864e5)+1};
+function formatTxt(j){
+ if(j.story)return 'Séquence story';
+ const f=j.idee.f,v=S.info.visage;
+ if(f!=='Reel')return f;
+ if(v==='oui')return 'Reel face caméra';
+ if(v==='non')return 'Reel sans visage';
+ return ['EDU','HIST','VENTE','PREUVE'].includes(j.o)?'Reel face caméra':'Reel sans visage';
+}
+function rendre(){
+ PLAN=construire();
+ const I=S.info,pubs=PLAN.filter(j=>j.pub),feed=pubs.filter(j=>!j.story).length,fait=pubs.filter(j=>S.fait[j.n]).length;
+ $('hello').textContent=(I.prenom?I.prenom+', voici':'Voici')+' tes 90 jours ✨';
+ $('sub').textContent='Du '+fmtLong(PLAN[0].d)+' au '+fmtLong(PLAN[89].d)+' · '+pubs.length+' contenus : '+feed+' posts et '+(pubs.length-feed)+' séquences story';
+ $('progt').textContent=fait+' contenu'+(fait>1?'s':'')+' publié'+(fait>1?'s':'')+' sur '+pubs.length;
+ $('progb').style.width=(pubs.length?fait/pubs.length*100:0)+'%';
+ const cnt={};pubs.forEach(j=>cnt[j.o]=(cnt[j.o]||0)+1);
+ $('mix').innerHTML=Object.keys(OBJ).filter(o=>cnt[o]).map(o=>`<span><i style="background:${OBJ[o].c}"></i>${OBJ[o].n} · ${cnt[o]}</span>`).join('');
+ $('weeks').innerHTML=[...Array(13).keys()].map(s=>{const js=PLAN.slice(s*7,s*7+7).filter(j=>j.pub),ok=js.length&&js.every(j=>S.fait[j.n]);
+  return `<button aria-pressed="${vueSem===s}" data-s="${s}" class="${ok?'full':''}">Semaine ${s+1}${ok?' ✓':''}</button>`}).join('');
+ $('weeks').querySelectorAll('button').forEach(b=>b.onclick=()=>{vueSem=+b.dataset.s;rendre()});
+ const wk=PLAN.slice(vueSem*7,vueSem*7+7).filter(j=>j.pub),nf=wk.filter(j=>!j.story);
+ const cw={};nf.forEach(j=>cw[j.o]=(cw[j.o]||0)+1);
+ const teste=Object.keys(cw).map(o=>cw[o]+' '+OBJ[o].n.toLowerCase()).join(', ');
+ $('goal').innerHTML=`<div class="ico">🧪</div><div><b>Semaine ${vueSem+1} : ce que tu testes</b><small>${wk.length?(teste?esc(teste):'')+(wk.length-nf.length?(teste?', ':'')+'et '+(wk.length-nf.length)+' séquence story':'')+'. Note les commentaires et les demandes d\'infos de chaque contenu : tu gardes ce qui marche le mieux.':'Aucun jour de publication coché cette semaine.'}</small></div>`;
+ const auj=jourDuJour();
+ $('days').innerHTML=PLAN.slice(vueSem*7,vueSem*7+7).map(j=>{
+  const date=`<div class="date"><small>${fmtJ(j.d)}</small><b>${j.d.getDate()}</b><small>${fmtM(j.d)}</small><em>J${j.n}</em></div>`;
+  const bil=j.bilan?`<div class="story" style="background:#fff7e0"><b>🏆 Bilan du jour ${j.n} :</b> regarde tes 3 contenus qui ont reçu le plus de commentaires et de demandes d'infos, et refais ces formats.</div>`:'';
+  if(!j.pub)return `<article class="day rest mini ${j.n===auj?'today':''}"><div class="mdate">${fmtJ(j.d)} ${j.d.getDate()} ${fmtM(j.d)} · J${j.n}</div><div class="idea">Pas de post aujourd'hui : fais tes stories du jour, réponds aux commentaires et commente 5 comptes de ta niche.</div>${bil}</article>`;
+  if(j.story)return `<article class="day rest mini ${j.n===auj?'today':''}"><div class="mdate">${fmtJ(j.d)} ${j.d.getDate()} ${fmtM(j.d)} · J${j.n}</div><div class="idea">💬 Jour story : ta séquence du jour est juste en dessous, dans le bloc rose.</div>${bil}</article>`;
+  const x=j.idee,O=OBJ[j.o];
+  return `<article class="day ${S.fait[j.n]?'done':''} ${j.n===auj?'today':''} ${j.story?'isstory':''}">${date}<div>
+   <div class="tags"><span class="tag" style="background:${O.c}">${O.n}</span><span class="tag f">${j.story?'💬 ':'📱 '}${formatTxt(j)}</span></div>
+   <div class="hook">${esc(remplir(x.h,j))}</div><div class="idea">${esc(remplir(x.i,j))}</div>
+   <div class="ctaL">👉 ${esc(cta(x.c,x.q,j))}</div>${bil}</div>
+   <div class="act"><button class="chk" data-n="${j.n}" aria-label="Marquer le jour ${j.n} comme publié">✓</button><button class="more" data-d="${j.n}">Voir le détail</button></div></article>`;
+ }).join('');
+ const sts=PLAN.slice(vueSem*7,vueSem*7+7).filter(j=>j.pub&&j.story);
+ $('stories').innerHTML=sts.length?`<h3>💬 Ta séquence story du ${fmtLong(sts[0].d)}</h3><p class="hint">Tes stories du quotidien, tu les fais tous les jours. Ce jour là, tu ajoutes cette séquence de 3 à 5 stories, l'une après l'autre.</p>`+sts.map(j=>{const x=j.idee,O=OBJ[j.o];
+  const etapes=remplir(x.i,j).split(/ (?=\d\. )/).map(t=>`<li>${esc(t.replace(/^\d\. /,''))}</li>`).join('');
+  return `<article class="day isstory ${S.fait[j.n]?'done':''} ${j.n===auj?'today':''}"><div class="date"><small>${fmtJ(j.d)}</small><b>${j.d.getDate()}</b><small>${fmtM(j.d)}</small><em>J${j.n}</em></div><div>
+   <div class="tags"><span class="tag" style="background:${O.c}">${O.n}</span><span class="tag f">💬 Séquence story</span></div>
+   <div class="hook">${esc(remplir(x.h,j))}</div><ol class="etapes">${etapes}</ol>
+   <div class="ctaL">👉 ${esc(cta(x.c,x.q,j))}</div></div>
+   <div class="act"><button class="chk" data-n="${j.n}" aria-label="Marquer le jour ${j.n} comme publié">✓</button><button class="more" data-d="${j.n}">Voir le détail</button></div></article>`}).join(''):'';
+ $('cal').querySelectorAll('#days .chk,#stories .chk').forEach(b=>b.onclick=()=>{const n=b.dataset.n;S.fait[n]=!S.fait[n];save();rendre();if(S.fait[n])toast(['Bravo 💜','Un contenu de plus ✨','Tu avances, continue 🌟'][n%3])});
+ $('cal').querySelectorAll('#days .more,#stories .more').forEach(b=>b.onclick=()=>ouvrir(+b.dataset.d));
+}
+
+function commentFaire(j){const x=j.idee;return j.story?'3 à 5 stories, une idée par story. Ajoute un sticker (sondage, question ou lien) sur la dernière.'
+  :x.f==='Carrousel'?'6 à 8 slides, une idée par slide, gros texte lisible. Dernière slide : ton appel à l\'action.'
+  :x.f==='Post'?'Une belle image à tes couleurs, une légende qui raconte.'
+  :formatTxt(j)==='Reel face caméra'?'Face caméra : parle comme à une amie, regard caméra, une idée par plan, hook écrit à l\'écran dès la première seconde.'
+  :'Sans visage : vidéo d\'ambiance (Pinterest, tes mains, ton bureau), hook écrit à l\'écran, son calme ou tendance.';}
+function ouvrir(n){
+ const j=PLAN[n-1],x=j.idee;dlgJour=n;
+ $('dDate').textContent='Jour '+n+' · '+fmtLong(j.d)+' · '+formatTxt(j);
+ $('dHook').textContent=remplir(x.h,j);
+ const opts=objsDispo().map(o=>`<option value="${o}" ${o===j.o?'selected':''}>${OBJ[o].n} : ${OBJ[o].d}</option>`).join('');
+ const tourner=commentFaire(j);
+ $('dBody').innerHTML=`
+  <div class="blk"><h4>Objectif de ce contenu</h4><select id="dObj">${opts}</select></div>
+  <div class="blk"><h4>L'idée</h4><p>${esc(remplir(x.i,j))}</p></div>
+  <div class="blk"><h4>Comment le faire</h4><p>${esc(tourner)}</p></div>
+  ${j.story?'':`<div class="blk"><h4>Plan de ta légende</h4><p>${esc(planLegende(j.o))}</p></div>`}
+  <div class="blk"><h4>Appel à l'action</h4><p>${esc(cta(x.c,x.q,j))}</p></div>
+  <div class="blk" style="background:#fff4f4"><h4 style="color:#c23b5a">Les règles</h4><p>Pas de prix ni de nom d'offre dans le hook. La première phrase de la légende ne répète pas le hook.</p></div>`;
+ $('dObj').onchange=e=>{S.change[n]={o:e.target.value,t:null};save();rendre();ouvrir(n);toast('Objectif changé 🎯')};
+ $('dSwap').hidden=!!j.story;
+ $('dlg').showModal();
+}
+function demandeIA(n){
+ const j=PLAN[n-1],x=j.idee,I=S.info;
+ return `Tu es ma copywriter Instagram. Écris ${j.story?'le texte de chaque story de cette séquence':x.f==='Carrousel'?'le texte de chaque slide puis la légende':x.f==='Reel'?'le texte à l\'écran plan par plan puis la légende':'la légende'}.
+
+Mon activité : j'aide les ${I.avatar} sur ${I.domaine}. La transformation finale : ${I.transfo}. Mon offre : ${I.produit}.
+Les douleurs de ma cliente : ${I.douleurs.map(net).join(' ; ')}.
+Mon déclic : ${I.declic||'à imaginer à partir de mon activité'}.${I.preuve?'\nMa preuve : '+I.preuve+'.':''}
+
+Objectif du contenu : ${OBJ[j.o].n} (${OBJ[j.o].d}).
+Format : ${formatTxt(j)}
+Hook : ${remplir(x.h,j)}
+Idée : ${remplir(x.i,j)}
+${j.story?'':'Plan de la légende : '+planLegende(j.o)+'\n'}Appel à l'action final : ${cta(x.c,x.q,j)}
+
+Règles : en français, tutoiement, ton chaleureux de grande sœur, phrases courtes, une idée par ligne, aucun tiret, pas de hashtags. Ne cite jamais le prix, et ne nomme pas l'offre dans le hook. La première phrase de la légende ne reprend pas le hook. Aucune promesse de revenus. Termine exactement par l'appel à l'action.`;
+}
+async function copier(t,msg){
+ try{await navigator.clipboard.writeText(t);toast(msg)}
+ catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(_){toast('Copie impossible')}a.remove()}
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+$('dClose').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dHookCp').onclick=()=>copier(remplir(PLAN[dlgJour-1].idee.h,PLAN[dlgJour-1]),'Hook copié 💜');
+$('dIa').onclick=()=>copier(demandeIA(dlgJour),'Demande copiée : colle la dans ton IA ✨');
+$('dSwap').onclick=()=>{const j=PLAN[dlgJour-1];S.change[dlgJour]={o:j.o,t:(j.t+1)%IDEES[j.o].length};save();rendre();ouvrir(dlgJour);toast('Nouvelle idée 🔄')};
+
+// ─── Réglages ─────────────────────────────────────────────────────
+const JOURS=[['1','Lun'],['2','Mar'],['3','Mer'],['4','Jeu'],['5','Ven'],['6','Sam'],['0','Dim']];
+function remplirForm(){
+ const I=S.info||{};
+ for(const k of['prenom','domaine','declic','preuve','avatar','desir','produit','transfo','lead','motLead','motOffre'])$(k).value=I[k]||'';
+ document.querySelectorAll('#pains input').forEach((x,i)=>x.value=(I.douleurs||[])[i]||'');
+ const t=new Date();t.setDate(t.getDate()+1);$('debut').value=I.debut||t.toISOString().slice(0,10);
+ const js=I.jours||[1,3,5,0];
+ $('jours').innerHTML=JOURS.map(([v,l])=>`<label class="ck"><input type="checkbox" value="${v}" ${js.includes(+v)?'checked':''}><span>${l}</span></label>`).join('');
+ const os=I.objs||Object.keys(OBJ);
+ $('objs').innerHTML=Object.keys(OBJ).map(o=>`<label class="ck big"><input type="checkbox" value="${o}" ${os.includes(o)?'checked':''}><span><i style="background:${OBJ[o].c}"></i><b>${OBJ[o].n}</b><small>${OBJ[o].d}</small></span></label>`).join('');
+ seg('visage',I.visage||'oui');
+ $('best').innerHTML='<option value="">Je ne sais pas encore</option>'+Object.keys(OBJ).map(o=>`<option value="${o}" ${I.best===o?'selected':''}>${OBJ[o].n}</option>`).join('');
+}
+function seg(id,val){$(id).querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===String(val));b.onclick=()=>seg(id,b.dataset.v)})}
+const segVal=id=>$(id).querySelector('[aria-pressed=true]').dataset.v;
+$('f').onsubmit=e=>{
+ e.preventDefault();const v=k=>$(k).value.trim();
+ const err=(m,el)=>{$('ferr').hidden=false;$('ferr').textContent=m;if(el)el.focus()};
+ const manque=['domaine','avatar','produit','transfo'].find(k=>!v(k));
+ if(manque)return err('Il manque une info : '+{domaine:'ton sujet',avatar:'ta cliente idéale',produit:'le nom de ton offre',transfo:'la transformation finale'}[manque]+'.',$(manque));
+ const douleurs=[...document.querySelectorAll('#pains input')].map(x=>x.value.trim()).filter(Boolean);
+ if(douleurs.length<3)return err('Écris au moins 3 douleurs de ta cliente idéale.',document.querySelector('#pains input[data-i="'+douleurs.length+'"]'));
+ const jours=[...document.querySelectorAll('#jours input:checked')].map(x=>+x.value);
+ if(!jours.length)return err('Coche au moins un jour de publication.');
+ const objs=[...document.querySelectorAll('#objs input:checked')].map(x=>x.value);
+ if(!objs.length)return err('Garde au moins un objectif.');
+ if(!v('debut'))return err('Choisis la date de ton jour 1.',$('debut'));
+ const ancien=S.info;
+ S.info={prenom:v('prenom'),domaine:v('domaine'),declic:v('declic'),preuve:v('preuve'),avatar:v('avatar'),douleurs,desir:v('desir'),produit:v('produit'),transfo:v('transfo'),lead:v('lead'),
+  motLead:(v('motLead')||'GUIDE').toUpperCase(),motOffre:(v('motOffre')||'INFOS').toUpperCase(),debut:v('debut'),visage:segVal('visage'),jours,objs,best:$('best').value};
+ if(ancien&&(ancien.debut!==S.info.debut||String(ancien.jours)!==String(jours)||String(ancien.objs)!==String(objs)||ancien.best!==$('best').value))S.change={};
+ save();afficher();
+};
+function afficher(){
+ $('setup').classList.add('hidden');$('cal').classList.remove('hidden');
+ const a=jourDuJour();vueSem=Math.floor((Math.min(90,Math.max(1,a))-1)/7);rendre();window.scrollTo({top:0});
+}
+$('bEdit').onclick=()=>{remplirForm();$('cal').classList.add('hidden');$('setup').classList.remove('hidden');$('ferr').hidden=true};
+$('bToday').onclick=()=>{const a=jourDuJour();if(a<1){toast('Ton jour 1 arrive bientôt ✨');vueSem=0}else if(a>90){toast('Tes 90 jours sont terminés 🌟');vueSem=12}else vueSem=Math.floor((a-1)/7);rendre()};
+
+// ─── Export ───────────────────────────────────────────────────────
+function lignes(){return PLAN.filter(j=>j.pub).map(j=>{const x=j.idee;return [j.n,j.d.toLocaleDateString('fr-FR'),j.story?'Story':'Post',formatTxt(j),OBJ[j.o].n,remplir(x.h,j),remplir(x.i,j),cta(x.c,x.q,j),S.fait[j.n]?'Oui':'']})}
+$('bCsv').onclick=()=>{
+ const t=[['Jour','Date','Type','Format','Objectif','Hook','Idée','Appel à l\'action','Publié']].concat(lignes()).map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));a.download='calendrier-90-jours.csv';document.body.appendChild(a);a.click();a.remove();toast('Calendrier téléchargé 📥');
+};
+$('bPrint').onclick=()=>{
+ const I=S.info;
+ $('print').innerHTML=`<h1>Mon calendrier de contenu 90 jours</h1><p>${esc(I.prenom||'')} · ${esc(I.domaine)} · pour les ${esc(I.avatar)}</p><table><tr><th>J</th><th>Date</th><th>Format</th><th>Objectif</th><th>Hook et idée</th><th>Appel à l'action</th><th>✓</th></tr>${lignes().map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td><b>${esc(r[5])}</b><br>${esc(r[6])}</td><td>${esc(r[7])}</td><td>${r[8]?'✓':''}</td></tr>`).join('')}</table>`;
+ window.print();
+};
+
+
+// ─── PDF ──────────────────────────────────────────────────────────
+function charger(u){return new Promise((ok,ko)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=ko;document.head.appendChild(t)})}
+function pdfTxt(t){return String(t||'').replace(/[\u2018\u2019]/g,"'").replace(/[^\x20-\xFF\u201C\u201D\u2026\u0153\u0152\u20AC\n]/g,'').replace(/ {2,}/g,' ').trim()}
+async function fairePDF(){
+ const b=$('bPdf');b.disabled=true;const lab=b.textContent;b.textContent='⏳ Préparation…';
+ try{
+  if(!window.jspdf){await charger('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');await charger('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')}
+  const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),I=S.info,V=[140,82,255];
+  const W=doc.internal.pageSize.getWidth();
+  doc.setFillColor(43,26,77);doc.rect(0,0,W,46,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(22);
+  doc.text(pdfTxt((I.prenom?I.prenom+', voici ':'Voici ')+'ton calendrier de contenu 90 jours'),14,20);
+  doc.setFont('helvetica','normal');doc.setFontSize(11);
+  doc.text(pdfTxt('Du '+fmtLong(PLAN[0].d)+' au '+fmtLong(PLAN[89].d)+' · '+I.domaine+' · pour les '+I.avatar),14,30,{maxWidth:W-28});
+  const pubs=PLAN.filter(j=>j.pub),cnt={};pubs.forEach(j=>cnt[j.o]=(cnt[j.o]||0)+1);
+  doc.text(pdfTxt(pubs.length+' contenus : '+Object.keys(OBJ).filter(o=>cnt[o]).map(o=>OBJ[o].n+' '+cnt[o]).join(', ')),14,38,{maxWidth:W-28});
+  doc.setTextColor(60,50,80);doc.setFontSize(10);
+  doc.text(pdfTxt('Tes stories, c\'est tous les jours (95 % du temps) pour créer du lien avec ton audience : ton quotidien, tes coulisses, un sondage. Chaque semaine, tu testes 2 ou 3 objectifs. Note les commentaires et les demandes d\'infos de chaque contenu : tu gardes ce qui marche le mieux. Règles : pas de prix ni de nom d\'offre dans le hook, la première phrase de la légende ne répète pas le hook.'),14,54,{maxWidth:W-28});
+  let y=66;
+  for(let s=0;s<13;s++){
+   const js=PLAN.slice(s*7,s*7+7);if(!js.some(j=>j.pub))continue;
+   const nf=js.filter(j=>j.pub&&!j.story),cw={};nf.forEach(j=>cw[j.o]=(cw[j.o]||0)+1);
+   const ns=js.filter(j=>j.story).length;
+   const teste=Object.keys(cw).map(o=>cw[o]+' '+OBJ[o].n.toLowerCase()).join(', ')+(ns?', et '+ns+' séquence story':'');
+   const rows=js.filter(j=>(j.pub&&!j.story)||j.bilan).map(j=>{
+    if(!j.pub)return [{content:'J'+j.n+'\n'+j.d.toLocaleDateString('fr-FR'),styles:{fontStyle:'bold'}},{content:pdfTxt('Bilan du jour '+j.n+' : regarde tes 3 contenus qui ont reçu le plus de commentaires et de demandes d\'infos, et refais ces formats.'),colSpan:5},''];
+    const x=j.idee,O=OBJ[j.o];
+    const plan=j.story?commentFaire(j):planLegende(j.o);
+    return ['J'+j.n+'\n'+j.d.toLocaleDateString('fr-FR'),pdfTxt(O.n+'\n'+formatTxt(j)),{content:pdfTxt(remplir(x.h,j)),styles:{fontStyle:'bold'}},pdfTxt(remplir(x.i,j)+'\n\n'+(j.story?'':'Comment le faire : ')+commentFaire(j)),pdfTxt(j.story?'':plan),pdfTxt(cta(x.c,x.q,j)),S.fait[j.n]?'Oui':''];
+   });
+   if(y>170){doc.addPage();y=16}
+   doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...V);
+   doc.text('Semaine '+(s+1),14,y);
+   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(90,80,110);
+   doc.text(pdfTxt('Ce que tu testes : '+teste),44,y);
+   doc.autoTable({startY:y+3,head:[['Jour','Objectif et format','Hook','Idée','Plan de ta légende','Appel à l\'action','Publié']],body:rows,theme:'grid',
+    styles:{font:'helvetica',fontSize:8,cellPadding:2,textColor:[40,30,60],lineColor:[225,215,245],valign:'top'},
+    headStyles:{fillColor:V,textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[250,247,255]},
+    columnStyles:{0:{cellWidth:20},1:{cellWidth:30},2:{cellWidth:46},3:{cellWidth:62},4:{cellWidth:60},5:{cellWidth:38},6:{cellWidth:13,halign:'center'}},
+    margin:{left:14,right:14}});
+   y=doc.lastAutoTable.finalY+6;
+   const sts=js.filter(j=>j.pub&&j.story);
+   if(sts.length){
+    if(y>175){doc.addPage();y=16}
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(217,79,138);
+    doc.text(pdfTxt('Ta séquence story du '+fmtLong(sts[0].d)),14,y);
+    doc.autoTable({startY:y+3,head:[['Jour','Objectif','Thème','La séquence, story par story','Comment le faire','Appel à l\'action','Publié']],
+     body:sts.map(j=>{const x=j.idee;return ['J'+j.n+'\n'+j.d.toLocaleDateString('fr-FR'),pdfTxt(OBJ[j.o].n),{content:pdfTxt(remplir(x.h,j)),styles:{fontStyle:'bold'}},pdfTxt(remplir(x.i,j).replace(/ (?=\d\. )/g,'\n')),pdfTxt(commentFaire(j)),pdfTxt(cta(x.c,x.q,j)),S.fait[j.n]?'Oui':'']}),
+     theme:'grid',styles:{font:'helvetica',fontSize:8,cellPadding:2,textColor:[40,30,60],lineColor:[245,215,230],valign:'top',fillColor:[255,245,250]},
+     headStyles:{fillColor:[217,79,138],textColor:255,fontStyle:'bold'},
+     columnStyles:{0:{cellWidth:20},1:{cellWidth:26},2:{cellWidth:40},3:{cellWidth:76},4:{cellWidth:56},5:{cellWidth:38},6:{cellWidth:13,halign:'center'}},
+     margin:{left:14,right:14}});
+    y=doc.lastAutoTable.finalY+10;
+   } else y+=4;
+  }
+  const n=doc.getNumberOfPages();
+  for(let p=1;p<=n;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(150,140,170);doc.text('Cosmic Digital Mum  |  Calendrier de contenu 90 jours  |  page '+p+' / '+n,14,doc.internal.pageSize.getHeight()-6)}
+  const nom='calendrier-90-jours'+(I.prenom?'-'+I.prenom.toLowerCase().normalize('NFD').replace(/[^a-z]/g,''):'')+'.pdf';
+  const blob=doc.output('blob'),f=new File([blob],nom,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
+   try{await navigator.share({files:[f],title:'Mon calendrier de contenu 90 jours'});toast('Envoie le toi par email pour l\'ouvrir sur ton ordi 💻');return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();a.remove();
+  toast('Ton PDF est téléchargé 📄');
+ }catch(e){console.log(e);toast('Le PDF n\'a pas pu se créer, réessaie dans un instant')}
+ finally{b.disabled=false;b.textContent=lab}
+}
+$('bPdf').onclick=fairePDF;
+
+// ─── Ciel étoilé ──────────────────────────────────────────────────
+(function(){const c=$('stars'),x=c.getContext('2d');let W,H,st=[];
+ const r=()=>{W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;st=[...Array(90)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4*devicePixelRatio+.3,a:Math.random()*6}))};
+ const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const t=k=>{x.clearRect(0,0,W,H);st.forEach(s=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(s.a+k/1400));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});if(!calme)requestAnimationFrame(t)};
+ r();addEventListener('resize',r);requestAnimationFrame(t);})();
+
+remplirForm();
+if(S.info)afficher();
+
+</script>
+</body>
+</html>
