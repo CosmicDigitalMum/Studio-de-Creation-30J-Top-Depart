@@ -86,6 +86,19 @@ async function taguer(id) {
   if (!r.ok && r.statut !== 422) throw erreur('inscription');
 }
 
+// Un champ Systeme.io est limité à 255 caractères : on coupe proprement.
+function resume(i) {
+  const max = 245;
+  const fin = ` (${i.prix[0]} à ${i.prix[1]} €)`;
+  let t = `${i.titre} : ${i.desc}`;
+  if (t.length + fin.length > max) {
+    const court = t.slice(0, max - fin.length);
+    const point = court.lastIndexOf('. ');
+    t = point > i.titre.length + 40 ? court.slice(0, point + 1) : `${court.slice(0, court.lastIndexOf(' '))}…`;
+  }
+  return t + fin;
+}
+
 // ── Claude ─────────────────────────────────────────────────────────────────
 function demande(a) {
   const v = (x) => x || 'non précisé';
@@ -183,9 +196,9 @@ export default async function handler(req, res) {
       idees = await demanderClaude(a); // réponse illisible : on redemande une fois
     }
     // Les idées d'abord, le tag ensuite : l'email part toujours avec ses idées.
-    const fields = idees.idees.map((i, k) => ({ slug: CHAMPS[k], value: `${i.titre} : ${i.desc} Format : ${i.format}. Prix conseillé : ${i.prix[0]} à ${i.prix[1]} €.` }));
+    const fields = idees.idees.map((i, k) => ({ slug: CHAMPS[k], value: resume(i) }));
     const p = await sio('PATCH', `/contacts/${id}`, { fields }).catch(() => ({ ok: false }));
-    if (!p.ok) console.error('brainsto: idées non enregistrées', p.statut);
+    if (!p.ok) console.error('brainsto: idées non enregistrées', p.statut, JSON.stringify((p.data && (p.data.violations || p.data.detail || p.data)) || '').slice(0, 300));
     await taguer(id);
     return res.status(200).json({ idees });
   } catch (e) {
