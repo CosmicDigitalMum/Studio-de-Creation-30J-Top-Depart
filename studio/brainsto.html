@@ -178,7 +178,7 @@ const MSG={limite:'Tu as déjà utilisé tes 3 essais du jour. Reviens demain, o
 async function run(){
  if(busy)return;busy=true;show('wait');
  try{const x=await fetch('/api/brainsto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...st.a,prenom:st.prenom,nom:st.nom,email:$('email').value.trim()})});
-  const d=await x.json();if(!x.ok)throw d;st.r=d.idees;busy=false;show('res');
+  const d=await x.json();if(!x.ok)throw d;st.r=d.idees;busy=false;if(!st.lead){st.lead=1;post({brainstoLead:1})}show('res');
  }catch(e){busy=false;show('opt');err('err2',MSG[e?.error]||'Tes idées n\'ont pas pu se charger. Tes réponses sont toujours là, réessaie dans un instant.')}
 }
 $('f').oninput=()=>{read();lit(filled());err('err')};
